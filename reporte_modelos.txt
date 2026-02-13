@@ -1,0 +1,63 @@
+------------------------------------------------------------
+REPORTE FINAL – FRAUDE (UMAP + HDBSCAN FEATURES)
+------------------------------------------------------------
+
+Datos:
+- Train: N=199,364, fraudes=344 (π=0.173%)
+-   Val: N= 42,721, fraudes=74 (π=0.173%)
+-  Test: N= 42,722, fraudes=74 (π=0.173%)
+
+Features:
+- ['Z1', 'Z2', 'strength', 'is_subtype_-1', 'is_subtype_0', 'is_subtype_1', 'is_subtype_2', 'is_subtype_3']
+
+Métrica principal: AUPRC (selección en Val)
+Pesos evaluados: w1 = r*c, c in {0.01, 0.1, 1, 5, 10}, w0=1
+
+------------------------------------------------------------
+RESULTADOS POR MODELO (MEJOR EN VAL)
+------------------------------------------------------------
+
+[LOGÍSTICA]
+- C: 0.1
+- c: 10
+- w1: 5785.46511627907
+- AUPRC_val:  0.7578
+- AUPRC_test: 0.7844
+
+[XGBOOST]
+- max_depth: 3
+- lr: 0.05
+- min_child_weight: 1
+- c: 0.1
+- w1: 57.8546511627907
+- best_iter: 1
+- AUPRC_val:  0.8511
+- AUPRC_test: 0.8187
+
+[SVM RBF]
+- C_svm: 1
+- gamma: 0.1
+- c: 1
+- w1: 578.546511627907
+- AUPRC_val:  0.9060
+- AUPRC_test: 0.8692
+
+[MLP FOCAL]
+- alpha: 0.75
+- gamma_focal: 1
+- units: 32
+- best_epoch: 42
+- AUPRC_val:  0.8886
+- AUPRC_test: 0.7718
+
+------------------------------------------------------------
+COMPARATIVA FINAL
+------------------------------------------------------------
+
+1) SVM RBF         AUPRC_test=0.8692  (AUPRC_val=0.9060)
+2) XGBOOST         AUPRC_test=0.8187  (AUPRC_val=0.8511)
+3) LOGÍSTICA       AUPRC_test=0.7844  (AUPRC_val=0.7578)
+4) MLP FOCAL       AUPRC_test=0.7718  (AUPRC_val=0.8886)
+
+Modelo ganador: SVM RBF
+------------------------------------------------------------

@@ -1,0 +1,36 @@
+Acerca del conjunto de datos
+Es importante que las compañías de tarjetas de crédito sean capaces de reconocer las transacciones fraudulentas con tarjeta de crédito para que los clientes no paguen por artículos que no han comprado.
+
+Acerca de datos
+El conjunto de datos contiene transacciones realizadas por tarjetas de crédito en septiembre de 2013 por titulares europeos de tarjetas.
+Este conjunto de datos presenta transacciones que ocurrieron en dos días, donde tenemos 492 fraudes de un total de 284.807 transacciones. El conjunto de datos está muy desequilibrado, la clase positiva (fraudes) representa el 0,172% de todas las transacciones.
+
+Contiene únicamente variables numéricas de entrada que son el resultado de una transformación PCA. Desafortunadamente, debido a problemas de confidencialidad, no podemos proporcionar las características originales ni más información de contexto sobre los datos. Características V1, V2, ... V28 son los componentes principales obtenidos con PCA, las únicas características que no se han transformado con PCA son 'Tiempo' y 'Cantidad'. La característica 'Tiempo' contiene los segundos transcurridos entre cada transacción y la primera en el conjunto de datos. La característica 'Importe' es el importe de la transacción; esta función puede usarse para aprender sensible a costes dependiente de ejemplo. La característica 'Clase' es la variable de respuesta y toma valor 1 en caso de fraude y 0 en caso contrario.
+
+Dada la relación de desequilibrio de clase, recomendamos medir la precisión utilizando el Área Bajo la Curva de Precisión-Recordación (AUPRC). La precisión de la matriz de confusión no tiene sentido para la clasificación desequilibrada.
+
+Agradecimientos
+El conjunto de datos ha sido recopilado y analizado durante una colaboración de investigación entre Worldline y el Machine Learning Group (http://mlg.ulb.ac.be) de la ULB (Université Libre de Bruxelles) sobre minería de big data y detección de fraudes.
+Más detalles sobre proyectos actuales y pasados relacionados están disponibles en https://www.researchgate.net/project/Fraud-detection-5 y en la página del proyecto DefeatFraud
+
+Por favor, cita las siguientes obras:
+
+Andrea Dal Pozzolo, Olivier Caelen, Reid A. Johnson y Gianluca Bontempi. Calibrando la probabilidad con submuestreo para clasificación desequilibrada. En el Simposio sobre Inteligencia Computacional y Minería de Datos (CIDM), IEEE, 2015
+
+Dal Pozzolo, Andrea; Caelen, Olivier; Le Borgne, Yann-Ael; Waterschoot, Serge; Bontempi, Gianluca. Lecciones aprendidas en la detección de fraude con tarjetas de crédito desde una perspectiva profesional, Sistemas expertos con aplicaciones, 41,10,4915-4928,2014, Pérgamo
+
+Dal Pozzolo, Andrea; Boracchi, Giacomo; Caelen, Olivier; Alippi, Cesare; Bontempi, Gianluca. Detección de fraude con tarjetas de crédito: un modelado realista y una estrategia de aprendizaje novedosa, IEEE transactions on neural networks and learning systems,29,8,3784-3797,2018,IEEE
+
+Dal Pozzolo, Andrea Aprendizaje automático adaptativo para la detección de fraudes con tarjetas de crédito ULB MLG Tesis doctoral (supervisado por G. Bontempi)
+
+Carcillo, Fabrizio; Dal Pozzolo, Andrea; Le Borgne, Yann-Aël; Caelen, Olivier; Mazzer, Yannis; Bontempi, Gianluca. Scarff: un marco escalable para la detección de fraude con tarjetas de crédito en streaming con Spark, Information fusion, 41, 182-194, 2018, Elsevier
+
+Carcillo, Fabrizio; Le Borgne, Yann-Aël; Caelen, Olivier; Bontempi, Gianluca. Estrategias de aprendizaje activo en streaming para la detección de fraudes con tarjetas de crédito en la vida real: evaluación y visualización, International Journal of Data Science and Analytics, 5,4,285-300,2018, Springer International Publishing
+
+Bertrand Lebichot, Yann-Aël Le Borgne, Liyun He, Frederic Oblé, Gianluca Bontempi Técnicas de adaptación de dominios de aprendizaje profundo para la detección de fraude en tarjetas de crédito, INNSBDDL 2019: Avances recientes en Big Data y Deep Learning, pp 78-88, 2019
+
+Fabrizio Carcillo, Yann-Aël Le Borgne, Olivier Caelen, Frederic Oblé, Gianluca Bontempi combinando el aprendizaje no supervisado y no supervisado en la detección de fraudes con tarjetas de crédito, Ciencias de la Información, 2019
+
+Yann-Aël Le Borgne, Gianluca Bontempi Aprendizaje automático reproducible para la detección de fraude con tarjetas de crédito - Manual práctico
+
+Bertrand Lebichot, Gianmarco Paldino, Wissam Siblini, Liyun He, Frederic Oblé, Gianluca Bontempi Estrategias incrementales de aprendizaje para la detección de fraude con tarjetas de crédito, IInternational Journal of Data Science and Analytics

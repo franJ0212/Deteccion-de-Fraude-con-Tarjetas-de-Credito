@@ -1,0 +1,37 @@
+
+HALLAZGOS CLAVE
+───────────────
+1. DESBALANCEO EXTREMO
+   • Solo 492 fraudes de 284,807 txn → 0.173 %
+   • Ratio 578:1
+   • Métricas como accuracy son engañosas; usar AUPRC / F1
+
+2. VARIABLE TIME
+   • El dataset cubre ~48 h (~2 días)
+   • Ambas clases muestran un patrón cíclico similar (picos diurnos,
+     valles nocturnos)
+   • Los fraudes se distribuyen de forma relativamente uniforme
+     → NO se detecta un patrón temporal fuerte diferencial
+
+3. VARIABLE AMOUNT
+   • Las transacciones fraudulentas tienden a montos menores
+     (mediana fraude: $9.25
+      vs legítima: $22.00)
+   • Colas pesadas en ambas clases
+
+4. COMPONENTES PCA
+   • V14, V17, V12, V10, V16 muestran la mayor separación entre clases
+   • Las correlaciones entre componentes difieren claramente por clase
+   • Esto confirma que PCA capturó señal discriminante
+
+5. t-SNE
+   • Se observan clusters parcialmente separables de fraudes
+   • Algunos fraudes se mezclan con legítimas → no trivialmente separable
+
+RECOMENDACIONES PARA MODELADO
+─────────────────────────────
+• Aplicar técnicas de re-muestreo: SMOTE, undersampling, o ambos
+• Usar modelos robustos a desbalanceo (XGBoost con scale_pos_weight,
+  LightGBM con is_unbalance, etc.)
+• Evaluar con AUPRC, Recall, Precision, F1 (NO accuracy)
+• Considerar cost-sensitive learning dado el dominio
